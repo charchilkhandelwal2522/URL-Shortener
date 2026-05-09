@@ -24,8 +24,13 @@
                 <div class="panel-sidebar__subtitle">Super admin</div>
             </div>
             <div class="panel-sidebar__user">
-                <div class="panel-sidebar__user-name">{{ auth()->user()->name ?? 'N/A' }}</div>
-                <div class="panel-sidebar__user-email">{{ auth()->user()->email }}</div>
+                <div class="panel-sidebar__avatar" aria-hidden="true">
+                    {{ strtoupper(substr(auth()->user()->name ?? 'U', 0, 1)) }}
+                </div>
+                <div class="panel-sidebar__user-meta">
+                    <div class="panel-sidebar__user-name">{{ auth()->user()->name ?? 'N/A' }}</div>
+                    <div class="panel-sidebar__user-email">{{ auth()->user()->email }}</div>
+                </div>
             </div>
             <nav class="panel-nav">
                 <a href="{{ route('super-admin.panel') }}" class="{{ $tab === 'dashboard' ? 'active' : '' }}">Dashboard</a>

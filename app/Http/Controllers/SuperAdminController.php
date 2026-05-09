@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Concerns\ResolvesTablePerPage;
+use App\Http\Requests\SuperAdminInviteClientRequest;
 use App\Enums\Role;
 use App\Models\Company;
 use App\Models\Invitation;
@@ -11,7 +12,6 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
-use Illuminate\Validation\Rule;
 
 class SuperAdminController extends Controller
 {
@@ -87,17 +87,14 @@ class SuperAdminController extends Controller
         ));
     }
 
-    public function inviteClient(Request $request)
+    public function inviteClient(SuperAdminInviteClientRequest $request)
     {
         $user = auth()->user();
         if (! $user->hasRole(Role::SuperAdmin)) {
             abort(403, 'Only SuperAdmin can invite clients.');
         }
 
-        $data = $request->validate([
-            'client_name' => ['required', 'string', 'max:255', 'unique:companies,name'],
-            'email' => ['required', 'email', Rule::unique(User::class, 'email')],
-        ]);
+        $data = $request->validated();
 
         $company = Company::create([
             'name' => $data['client_name'],

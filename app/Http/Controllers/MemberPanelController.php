@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Concerns\ResolvesTablePerPage;
+use App\Http\Requests\MemberGenerateUrlRequest;
 use App\Enums\Role as UserRole;
 use App\Models\ShortUrl;
 use Illuminate\Http\Request;
@@ -28,16 +29,14 @@ class MemberPanelController extends Controller
         return view('member.panel', compact('tab', 'shortUrls', 'period'));
     }
 
-    public function generateUrl(Request $request)
+    public function generateUrl(MemberGenerateUrlRequest $request)
     {
         $member = auth()->user();
         if (! $member->hasRole(UserRole::Member)) {
             abort(403, 'Only member can generate URLs.');
         }
 
-        $data = $request->validate([
-            'original_url' => ['required', 'url'],
-        ]);
+        $data = $request->validated();
 
         $code = Str::lower(Str::random(8));
         while (ShortUrl::where('code', $code)->exists()) {

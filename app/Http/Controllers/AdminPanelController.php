@@ -3,6 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Concerns\ResolvesTablePerPage;
+use App\Http\Requests\AdminAssignRoleRequest;
+use App\Http\Requests\AdminCreateRoleRequest;
+use App\Http\Requests\AdminGenerateUrlRequest;
+use App\Http\Requests\AdminInviteEmployeeRequest;
+use App\Http\Requests\AdminUpdateRolePermissionsRequest;
 use App\Enums\Role as UserRole;
 use App\Models\Invitation;
 use App\Models\Permission;
@@ -12,7 +17,6 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
-use Illuminate\Validation\Rule;
 
 class AdminPanelController extends Controller
 {
@@ -72,7 +76,7 @@ class AdminPanelController extends Controller
         ));
     }
 
-    public function inviteEmployee(Request $request)
+    public function inviteEmployee(AdminInviteEmployeeRequest $request)
     {
         $admin = auth()->user();
         if (! $admin->hasRole(UserRole::Admin)) {
@@ -81,11 +85,7 @@ class AdminPanelController extends Controller
 
         abort_unless($admin->company_id, 403, 'Admin must belong to a company (tenant).');
 
-        $data = $request->validate([
-            'invitee_name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', Rule::unique(User::class, 'email')],
-            'role' => ['required', 'in:admin,member'],
-        ]);
+        $data = $request->validated();
 
         User::create([
             'company_id' => $admin->company_id,
@@ -98,16 +98,14 @@ class AdminPanelController extends Controller
         return redirect()->route('admin.panel', ['tab' => 'employees'])->with('status', 'Employee created for your company.');
     }
 
-    public function createRole(Request $request)
+    public function createRole(AdminCreateRoleRequest $request)
     {
         $admin = auth()->user();
         if (! $admin->hasRole(UserRole::Admin)) {
             abort(403, 'Only admin can create roles.');
         }
 
-        $data = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-        ]);
+        $data = $request->validated();
 
         Role::create([
             'company_id' => $admin->company_id,
@@ -119,7 +117,7 @@ class AdminPanelController extends Controller
         return redirect()->route('admin.panel', ['tab' => 'roles'])->with('status', 'Role created successfully.');
     }
 
-    public function updateRolePermissions(Request $request, Role $role)
+    public function updateRolePermissions(AdminUpdateRolePermissionsRequest $request, Role $role)
     {
         $admin = auth()->user();
         if (! $admin->hasRole(UserRole::Admin)) {
@@ -130,10 +128,7 @@ class AdminPanelController extends Controller
             abort(403, 'Role is outside your company.');
         }
 
-        $data = $request->validate([
-            'permission_ids' => ['array'],
-            'permission_ids.*' => ['exists:permissions,id'],
-        ]);
+        $data = $request->validated();
 
         $role->permissions()->sync($data['permission_ids'] ?? []);
 
@@ -143,17 +138,14 @@ class AdminPanelController extends Controller
         ])->with('status', 'Permissions updated successfully.');
     }
 
-    public function assignRole(Request $request)
+    public function assignRole(AdminAssignRoleRequest $request)
     {
         $admin = auth()->user();
         if (! $admin->hasRole(UserRole::Admin)) {
             abort(403, 'Only admin can assign roles.');
         }
 
-        $data = $request->validate([
-            'user_id' => ['required', 'exists:users,id'],
-            'company_role_id' => ['required', 'exists:roles,id'],
-        ]);
+        $data = $request->validated();
 
         $user = User::where('company_id', $admin->company_id)->findOrFail($data['user_id']);
         $role = Role::where('company_id', $admin->company_id)->findOrFail($data['company_role_id']);
@@ -164,16 +156,14 @@ class AdminPanelController extends Controller
         return redirect()->route('admin.panel', ['tab' => 'roles'])->with('status', 'Role assigned to employee.');
     }
 
-    public function generateUrl(Request $request)
+    public function generateUrl(AdminGenerateUrlRequest $request)
     {
         $admin = auth()->user();
         if (! $admin->hasRole(UserRole::Admin)) {
             abort(403, 'Only admin can generate URLs.');
         }
 
-        $data = $request->validate([
-            'original_url' => ['required', 'url'],
-        ]);
+        $data = $request->validated();
 
         $code = Str::lower(Str::random(8));
         while (ShortUrl::where('code', $code)->exists()) {
