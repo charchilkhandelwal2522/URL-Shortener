@@ -1,0 +1,169 @@
+.sap-title {
+    color: #cc5b28;
+    margin: 0 0 12px;
+    font-size: 28px;
+}
+
+.sap-user-card {
+    border: 1px solid #a8aab1;
+    background: #f3f4f7;
+    padding: 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.sap-user-name {
+    font-weight: 700;
+    color: #1f2d3d;
+}
+
+.sap-user-email {
+    color: #5b6472;
+    margin-top: 4px;
+    word-break: break-all;
+}
+
+.sap-badge {
+    color: #f08d2b;
+    border: 1px solid #f08d2b;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.sap-card {
+    padding: 12px;
+    background: #eef0f5;
+    border: 1px solid #c5cad3;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 4px rgba(31, 45, 61, 0.07);
+}
+
+.sap-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: end;
+}
+
+.sap-row input,
+.sap-row select {
+    padding: 8px;
+    border: 1px solid #6e7076;
+    min-width: 180px;
+}
+
+.sap-btn {
+    background: #7db0ea;
+    border: 1px solid #2c67a5;
+    color: #11428a;
+    padding: 7px 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.sap-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.sap-table th,
+.sap-table td {
+    border: 1px solid #73757a;
+    padding: 8px;
+    font-size: 13px;
+    vertical-align: top;
+    word-break: break-word;
+}
+
+.sap-table tbody tr:nth-child(even) {
+    background: #f9fbff;
+}
+
+.sap-table tbody tr:hover {
+    background: #edf4ff;
+}
+
+.sap-muted {
+    color: #555;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.sap-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sap-section-head h3 {
+    margin: 0;
+    color: #3b5e99;
+    font-size: 32px;
+}
+
+.sap-btn-invite {
+    min-width: 130px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.sap-inline-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+.sap-inline-controls select,
+.sap-inline-controls button {
+    margin: 0;
+}
+
+.sap-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.sap-modal-overlay.open {
+    display: flex;
+}
+
+.sap-modal {
+    width: 560px;
+    max-width: 95%;
+    background: #d9dbe1;
+    border: 2px solid #36383d;
+}
+
+.sap-modal .sap-body {
+    padding: 14px 16px;
+}
+
+.sap-modal-head {
+    border-bottom: 2px solid #f08d2b;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sap-close {
+    border: 1px solid #6e7076;
+    background: #fff;
+    cursor: pointer;
+    padding: 4px 8px;
+}
+
+@media (max-width: 900px) {
+    .sap-inline-controls {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+}

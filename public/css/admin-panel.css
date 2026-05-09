@@ -1,0 +1,260 @@
+.ap-page-title {
+    color: #cc5b28;
+}
+
+.ap-muted {
+    color: #555;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.ap-user-card {
+    border: 1px solid #a8aab1;
+    background: #f3f4f7;
+    padding: 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.ap-user-name {
+    font-weight: 700;
+    color: #1f2d3d;
+}
+
+.ap-user-email {
+    color: #5b6472;
+    margin-top: 4px;
+    word-break: break-all;
+}
+
+.sap-badge {
+    color: #f08d2b;
+    border: 1px solid #f08d2b;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ap-card {
+    padding: 12px;
+    background: #eef0f5;
+    border: 1px solid #c5cad3;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 4px rgba(31, 45, 61, 0.07);
+}
+
+.ap-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ap-section-head h3 {
+    margin: 0;
+    color: #3b5e99;
+    font-size: 32px;
+}
+
+.ap-inline-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ap-inline-form {
+    margin: 0;
+}
+
+.ap-inline-form select {
+    margin: 0;
+    min-width: 160px;
+}
+
+.ap-btn-invite {
+    min-width: 130px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.ap-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: end;
+}
+
+.ap-row input,
+.ap-row select {
+    padding: 8px;
+    border: 1px solid #6e7076;
+    min-width: 180px;
+}
+
+.ap-btn {
+    background: #7db0ea;
+    border: 1px solid #2c67a5;
+    color: #11428a;
+    padding: 7px 14px;
+    cursor: pointer;
+}
+
+.ap-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.ap-table tbody tr:nth-child(even) {
+    background: #f9fbff;
+}
+
+.ap-table tbody tr:hover {
+    background: #edf4ff;
+}
+
+.ap-table th,
+.ap-table td {
+    border: 1px solid #73757a;
+    padding: 8px;
+    font-size: 13px;
+    text-align: left;
+    vertical-align: top;
+    word-break: break-word;
+}
+
+.ap-role-btn {
+    background: #df5146;
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    padding: 14px 20px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ap-role-wrap {
+    background: #ececee;
+    border: 1px solid #c9cdd3;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.ap-role-head {
+    padding: 18px 24px;
+    border-bottom: 1px solid #c9cdd3;
+    font-size: 24px;
+}
+
+.ap-role-list {
+    padding: 14px;
+    display: grid;
+    gap: 12px;
+}
+
+.ap-role-card {
+    background: #f5f6f8;
+    border: 1px solid #c7ccd2;
+    border-radius: 8px;
+    padding: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-decoration: none;
+    color: #1f2d3d;
+}
+
+.ap-role-card.active {
+    border-color: #3b82c4;
+    box-shadow: 0 0 0 1px #3b82c4 inset;
+}
+
+.ap-permission-panel {
+    display: none;
+    background: #f5f6f8;
+    border: 1px solid #c7ccd2;
+    border-top: 0;
+    border-radius: 0 0 8px 8px;
+    padding: 12px;
+    margin-top: -8px;
+}
+
+.ap-permission-panel.open {
+    display: block;
+}
+
+.ap-role-meta {
+    color: #7f93aa;
+    font-size: 17px;
+    margin-top: 4px;
+}
+
+.ap-role-perm {
+    border: 1px solid #6b7a90;
+    border-radius: 8px;
+    padding: 10px 16px;
+    background: #fff;
+    color: #4f627d;
+}
+
+.ap-role-name-title {
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.ap-modal-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.ap-modal-overlay.open {
+    display: flex;
+}
+
+.ap-modal {
+    width: 520px;
+    max-width: 95%;
+    background: #f1f2f5;
+    border: 1px solid #aab2bd;
+    border-radius: 8px;
+}
+
+.ap-modal-head {
+    padding: 12px 16px;
+    border-bottom: 1px solid #ccd3dc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ap-modal-body {
+    padding: 16px;
+}
+
+.ap-mt-12 {
+    margin-top: 12px;
+}
+
+.ap-mb-10 {
+    margin-bottom: 10px;
+}
+
+.ap-logout-form {
+    margin: 0;
+}
+
+.ap-filter-form {
+    margin-bottom: 10px;
+}
+
+@media (max-width: 900px) {
+    .ap-inline-actions {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+}
